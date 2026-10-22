@@ -1,10 +1,32 @@
-# ReTurn preview
+# ReTurn usage
 
-A small, runnable preview of conversation-dependent failures in multimodal models: read frozen tasks, generate **native model histories**, run matched single-turn controls, score, and inspect paired results.
+Run ReTurn with frozen tasks, **native model histories**, matched single-turn controls and paired scoring. The full release contains 7,000 tasks; formal evaluation uses the 5,000-task Test split. The default eight-task quickstart is intended for setup checks.
 
-The preview contains **80 base tasks / 40 complete pairs**, sampled from the frozen Development pool. The prepared companion media package covers the **8-task / 4-pair Short quick start** and all **127 clips and WAVs needed by the 80-task preview**; it is [available on Hugging Face](https://huggingface.co/datasets/Link-world/ReTurn) after accepting the upstream terms. Results from this subset are **preview subset results**, not a leaderboard submission or a reproduction of the full benchmark scores. Full data and further model adapters are **coming soon**.
+The preview contains **80 base tasks / 40 complete pairs**, sampled from the frozen Development pool. The prepared companion media package covers the **8-task / 4-pair Short quick start** and all **127 clips and WAVs needed by the 80-task preview**; it is [available on Hugging Face](https://huggingface.co/datasets/Link-world/ReTurn) after accepting the upstream terms. Results from this subset are **preview subset results**, not a leaderboard submission or a reproduction of the full benchmark scores. Full data use the installation procedure below; the original preview remains supported.
 
-## Install
+## Install the full dataset
+
+Download the [ReTurn dataset repository](https://huggingface.co/datasets/Link-world/ReTurn) after accepting its source terms. Keep its directory structure and media ZIP shards intact. From this code checkout:
+
+```bash
+python -m return_eval.install_data --dataset /path/to/return-data
+python -m return_eval.check --manifest data/test_manifest.json --media
+```
+
+This upgrades the compatible 80-task preview and backs up its metadata. It does not run models. Full-data installation requires the updated code and its bundled `data/full_media_checksums.json`; SHA256 checks detect changed media, including same-size changes. Installation supports independent ZIP shards through repeated `--shard media/return-media-00000.zip` arguments. Partial installations can only run selections whose dependencies are present.
+
+Inference still defaults to the eight-task quickstart. For formal Test evaluation, use:
+
+```bash
+python -m return_eval.run --config configs/qwen38_api.json \
+  --manifest data/test_manifest.json --out runs/qwen38_test
+python -m return_eval.score --run runs/qwen38_test --judge
+python -m return_eval.report --run runs/qwen38_test
+```
+
+Use `--dry-run` on the run command to check selected requests and media without model calls. Dev-train and Dev-val have separate manifests; do not combine them with Test for benchmark reporting. Existing preview media installation and cached examples below remain supported.
+
+## Install the legacy preview only
 
 Download `return-preview-media.zip` from [Hugging Face](https://huggingface.co/datasets/Link-world/ReTurn) after signing in and accepting the upstream terms. Install it using the command below. Cached examples can still run without media or API credentials.
 
@@ -90,7 +112,7 @@ python -m return_eval.report --run examples/recorded_outputs/qwen38_api
 
 The upstream CLI parity check compared the exported scorer against **480 physical formal-cache records**, comparing strict, rule, content, uncertainty and format fields: **zero mismatches**. Shared control requests are expanded into logical task views only for reporting, never counted as additional base tasks. See `examples/scoring_parity.json`.
 
-## Full preview
+## Run the 80-task Development preview
 
 The companion media archive contains the exact frozen media for all 80 tasks: **112 FineVideo clips + 15 LLaVA-Video-178K clips**, each with its companion WAV (254 media files). Install the companion archive once with `scripts/install_media.py`; no original source-dataset download or restoration step is needed.
 

@@ -1,45 +1,28 @@
 """Run frozen requests in dependency order, with native same-backend history."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
 import time
-from .common import read,write,append,now,dependencies,resolve
+from .common import read,write,append,now,dependencies,resolve,select_inputs,check_media,manifest_path,release_hashes
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--config',required=True,type=Path);ap.add_argument('--manifest',default='data/quickstart_manifest.json',type=Path);ap.add_argument('--root',type=Path,default=Path('.'));ap.add_argument('--out',required=True,type=Path);ap.add_argument('--interfaces',nargs='+',choices=['openqa','mcq'],default=['openqa','mcq']);ap.add_argument('--retry-errors',action='store_true');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--config',required=True,type=Path);ap.add_argument('--manifest',default='data/quickstart_manifest.json',type=Path);ap.add_argument('--root',type=Path,default=Path('.'));ap.add_argument('--out',required=True,type=Path);ap.add_argument('--interfaces',nargs='+',choices=['openqa','mcq'],default=['openqa','mcq']);ap.add_argument('--retry-errors',action='store_true');ap.add_argument('--dry-run',action='store_true',help='Validate selected inputs and media without inference');a=ap.parse_args()
     cfg=json.loads(a.config.read_text());root=a.root.resolve();out=a.out;out.mkdir(parents=True,exist_ok=True)
     tasks={r['task_id']:r for r in read(root/'data/tasks/tasks.jsonl')};rows={r['request_id']:r for r in read(root/'data/tasks/inputs.jsonl')}
-    chosen=json.loads(a.manifest.read_text())['task_ids'];active=[tasks[k] for k in chosen if tasks[k]['required_modality'] in cfg['modalities']]
-    if not active:raise ValueError('No tasks match the selected model modalities')
-    final=set()
-    for task in active:
-        for i in a.interfaces:
-            v=task['views'][i];final.update([v['control_request_id'],v['history_request_id']])
-    required=set();visiting=set();order=[]
-    def visit(k):
-        if k in required:return
-        if k in visiting:raise ValueError('Dependency cycle')
-        visiting.add(k)
-        for d in dependencies(rows[k]):visit(d)
-        visiting.remove(k);required.add(k);order.append(k)
-    for k in sorted(final):visit(k)
-    # Verify media before loading a backend or trusting cached replies.
-    expected=json.loads((root/'data/media_checksums.json').read_text())
-    media_paths=sorted({p[p['type']] for k in required for m in rows[k]['messages'] for p in m.get('content',[]) if p['type'] in ('audio','video')})
-    missing=[name for name in media_paths if not (root/name).is_file()]
-    if missing:raise ValueError(f'Missing {len(missing)} media files. Install the companion archive with scripts/install_media.py before inference.')
-    verified={}
-    for name in media_paths:
-        path=(root/name).resolve()
-        if not path.is_relative_to(root):raise ValueError('Media path escapes repository')
-        digest=hashlib.sha256(path.read_bytes()).hexdigest()
-        if expected.get(name)!=digest:raise ValueError('Frozen media checksum mismatch: '+name)
-        verified[name]=digest
-    # Config, frozen requests and media identities define a resumable run.
-    contract={'config':cfg,'endpoint':os.environ.get(cfg['env_prefix']+'_BASE_URL'),'model_location':os.environ.get(cfg['env_prefix']+'_MODEL'),'inputs':[rows[k] for k in sorted(required)],'task_ids':[t['task_id'] for t in active],'interfaces':a.interfaces}
-    contract['media_sha256']=verified
+    chosen=json.loads(manifest_path(root,a.manifest).read_text())['task_ids'];active=[tasks[k] for k in chosen if tasks[k]['required_modality'] in cfg['modalities']]
+    if not active:raise ValueError('No tasks match the configured modalities')
+    if len(chosen)!=len(set(chosen)):raise ValueError('Duplicate task IDs in manifest')
+    frozen_rows=rows
+    rows,order,final=select_inputs(active,rows,a.interfaces);required=set(rows)
+    check_media(root,rows.values())
+    if a.dry_run:
+        print(json.dumps({'status':'validated','base_tasks':len(active),'requests':len(required),'final_requests':len(final),'backend':cfg['backend']}));return
+    # Exact config and request snapshots prevent unsafe cross-model/protocol reuse, without hashes.
+    contract={'config':cfg,'endpoint':os.environ.get(cfg['env_prefix']+'_BASE_URL'),'model_location':os.environ.get(cfg['env_prefix']+'_MODEL'),'inputs':[frozen_rows[k] for k in sorted(required)],'task_ids':[t['task_id'] for t in active],'interfaces':a.interfaces}
+    if (root/'release_manifest.json').exists():
+        hashes=release_hashes(root)
+        contract['media_sha256']={name:hashes[name] for name in sorted(check_media(root, rows.values()))}
     cp=out/'run_contract.json'
     if cp.exists() and json.loads(cp.read_text())!=contract:raise ValueError('Output directory belongs to a different run contract; choose a new --out')
     write(cp,contract)

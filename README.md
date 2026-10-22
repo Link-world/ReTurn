@@ -2,7 +2,7 @@
 
 **When History Helps and Hurts: Selective History Use across Multimodal Turns**
 
-[🌐 Project Page](https://link-world.github.io/ReTurn/) · [📄 Paper](https://arxiv.org/abs/2610.11948) · [💻 Code & Evaluation](USAGE.md) · [🤗 Dataset Preview](https://huggingface.co/datasets/Link-world/ReTurn) · [🏆 Leaderboard](#leaderboard)
+[🌐 Project Page](https://link-world.github.io/ReTurn/) · [📄 Paper](https://arxiv.org/abs/2610.11948) · [💻 Code & Evaluation](USAGE.md) · [🤗 Dataset](https://huggingface.co/datasets/Link-world/ReTurn) · [🏆 Leaderboard](#leaderboard)
 
 ReTurn evaluates **selective history use**: conversational history can supply the question or the evidence needed by a request, while also introducing outdated answers or competing observations.
 
@@ -102,13 +102,16 @@ Bars share a zero baseline and **overlay accuracies rather than add them**. Mean
 
 ## Resources and release
 
-Full dataset coming soon.
+The full release contains **7,000 base tasks / 3,500 matched pairs**, with **Dev-train 1,500 · Dev-val 500 · Test 5,000**. Each task provides OpenQA and MCQ views. Full task records and media are distributed through [Hugging Face](https://huggingface.co/datasets/Link-world/ReTurn), subject to the upstream terms.
 
-Illustrations are examples from the paper. Data release will respect source-dataset licenses and access restrictions.
+The repository retains the **80-task Development preview**, **8-task quickstart**, six inference adapters and cached scoring examples. Download the full dataset to a local directory, then run:
 
-The repository provides **80 Development tasks / 40 complete pairs**, an **8-task quick start**, six inference adapters covering Omni, LVLM and LALM, and cached scoring examples. These preview results are separate from the full-benchmark leaderboard above. The [companion media package](https://huggingface.co/datasets/Link-world/ReTurn) is available on Hugging Face after accepting the upstream terms; new inference requires this package. Cached scoring can be replayed without media or API credentials.
+```bash
+python -m return_eval.install_data --dataset /path/to/return-data
+python -m return_eval.check --manifest data/test_manifest.json --media
+```
 
-See the [usage guide](USAGE.md) for installation, native-history inference and paired scoring. Sampling and split details are in the [data card](DATA_CARD.md).
+The default inference command still selects only eight tasks; select `data/test_manifest.json` explicitly for the full Test split. See the [usage guide](USAGE.md) and [data format](DATA_FORMAT.md). Cached examples require neither media nor API credentials. Preview scores are separate from the full-benchmark leaderboard above.
 
 ## License and Copyright
 

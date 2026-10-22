@@ -38,7 +38,7 @@ def main():
             target=dest/r[kind]
             if target.exists():continue
             target.parent.mkdir(parents=True,exist_ok=True);tmp=target.with_name(target.stem+'.partial'+target.suffix)
-            special=recipe['video_style']=='stage50_4fps_letterbox'
+            special=recipe['video_style'] in ('4fps_letterbox','stage50_4fps_letterbox')
             cmd=['ffmpeg','-nostdin','-v','error','-n','-ss',start]
             if special:cmd+=['-t',str(recipe['video_requested_duration'])]
             cmd+=['-i',str(src)]
