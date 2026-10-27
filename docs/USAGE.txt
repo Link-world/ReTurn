@@ -1,5 +1,7 @@
 # ReTurn usage
 
+**Data update (v2):** Corrected task data and media references. Paper and leaderboard results use v1. See [release notes](https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md).
+
 Run ReTurn with frozen tasks, **native model histories**, matched single-turn controls and paired scoring. The full release contains 7,000 tasks; formal evaluation uses the 5,000-task Test split. The default eight-task quickstart is intended for setup checks.
 
 The preview contains **80 base tasks / 40 complete pairs**, sampled from the frozen Development pool. The prepared companion media package covers the **8-task / 4-pair Short quick start** and all **127 clips and WAVs needed by the 80-task preview**; it is [available on Hugging Face](https://huggingface.co/datasets/Link-world/ReTurn) after accepting the upstream terms. Results from this subset are **preview subset results**, not a leaderboard submission or a reproduction of the full benchmark scores. Full data use the installation procedure below; the original preview remains supported.
@@ -13,7 +15,7 @@ python -m return_eval.install_data --dataset /path/to/return-data
 python -m return_eval.check --manifest data/test_manifest.json --media
 ```
 
-This upgrades the compatible 80-task preview and backs up its metadata. It does not run models. Full-data installation requires the updated code and its bundled `data/full_media_checksums.json`; SHA256 checks detect changed media, including same-size changes. Installation supports independent ZIP shards through repeated `--shard media/return-media-00000.zip` arguments. Partial installations can only run selections whose dependencies are present.
+This upgrades the compatible 80-task preview and backs up its metadata. For an existing full-v1 installation, use a separate `--root` for full-v2 and a new `--out`; do not overwrite an old full run. Use the complete shard set listed in the downloaded release’s `media/index.json`. Use the matching code-side media reference for your dataset version. It does not run models. Full-data installation requires matching code and its bundled version-specific media reference; SHA256 checks detect changed media, including same-size changes. Installation supports independent ZIP shards through repeated `--shard <path-from-media/index.json>` arguments. Partial installations can only run selections whose dependencies are present.
 
 Inference still defaults to the eight-task quickstart. For formal Test evaluation, use:
 
@@ -101,6 +103,8 @@ Re-run the same command to reuse successful request IDs. Use `--retry-errors` fo
 `state.json` is the progress entry point. An incomplete inference run exits with code 2. Scoring also exits with code 2 when inference has failed or review is pending. Reporting writes the available results and exclusion reasons, then exits with code 2 if any requested views or operation pairs are excluded; an empty result produces a header-only CSV, never stale scores. Authentication failures, HTTP statuses, rate limits, transport exceptions, length retries and dependency failures are explicit. If your proxy blocks an authorized endpoint, configure your network/`NO_PROXY`; TLS verification is never disabled. Logs and run contracts can contain your endpoint and local model location, so review your own outputs before sharing them.
 
 ## Cached examples: no model account needed
+
+These examples retain their original preview identity. Run them in a clean code checkout before installing full data, or pass `--root /path/to/preview-root` to both scoring and reporting. Full-v2 rejects old runs paired with a different data version; do not relabel preview scores as full-v2 results.
 
 ```bash
 python -m return_eval.score --run examples/recorded_outputs/qwen38_api \

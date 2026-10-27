@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 import time
-from .common import read,write,append,now,dependencies,resolve,select_inputs,check_media,manifest_path,release_hashes
+from .common import read,write,append,now,dependencies,resolve,select_inputs,check_media,manifest_path,release_hashes,dataset_version,dataset_snapshot
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--config',required=True,type=Path);ap.add_argument('--manifest',default='data/quickstart_manifest.json',type=Path);ap.add_argument('--root',type=Path,default=Path('.'));ap.add_argument('--out',required=True,type=Path);ap.add_argument('--interfaces',nargs='+',choices=['openqa','mcq'],default=['openqa','mcq']);ap.add_argument('--retry-errors',action='store_true');ap.add_argument('--dry-run',action='store_true',help='Validate selected inputs and media without inference');a=ap.parse_args()
@@ -23,6 +23,8 @@ def main():
     if (root/'release_manifest.json').exists():
         hashes=release_hashes(root)
         contract['media_sha256']={name:hashes[name] for name in sorted(check_media(root, rows.values()))}
+    if dataset_version(root)=='return-full-v2':
+        contract.update(dataset_snapshot(root,[t['task_id'] for t in active],final))
     cp=out/'run_contract.json'
     if cp.exists() and json.loads(cp.read_text())!=contract:raise ValueError('Output directory belongs to a different run contract; choose a new --out')
     write(cp,contract)

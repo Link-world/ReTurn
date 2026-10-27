@@ -1,7 +1,7 @@
 """Formal rule + blinded GPT-medium review; unresolved reviews remain unscored."""
 import argparse,json,os,re
 from pathlib import Path
-from .common import read,write,append,now
+from .common import read,write,append,now,validate_dataset_contract
 from .formal import SYSTEM,norm,mcq_rule
 
 def prepare(answer,raw):
@@ -17,7 +17,7 @@ def prepare(answer,raw):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);ap.add_argument('--root',type=Path,default=Path('.'));ap.add_argument('--cache',action='append',type=Path,default=[]);ap.add_argument('--judge',action='store_true');a=ap.parse_args();out=a.run/'scoring';out.mkdir(exist_ok=True)
     answers={r['request_id']:r for r in read(a.root/'data/tasks/answers.jsonl')};outputs={r['request_id']:r for r in read(a.run/'predictions.jsonl')}
-    contract=json.loads((a.run/'run_contract.json').read_text());selected={r['request_id'] for r in contract['inputs'] if r['request_id'] in answers}
+    contract=json.loads((a.run/'run_contract.json').read_text());validate_dataset_contract(a.root,contract);selected={r['request_id'] for r in contract['inputs'] if r['request_id'] in answers}
     cache={r['identity']:r['judgment'] for path in [*a.cache,out/'review_cache.jsonl'] for r in read(path)};pending={};records=[]
     for k in sorted(selected):
         r=outputs.get(k,{'status':'missing','error':'missing','raw_text':''});row=dict(answers[k],raw_text=r['raw_text'],status=r['status'],error=r.get('error'))

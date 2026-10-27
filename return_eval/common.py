@@ -58,12 +58,55 @@ def sha256_file(path):
         for block in iter(lambda: stream.read(1024*1024), b''): h.update(block)
     return h.hexdigest()
 
+
+def release_reference(version):
+    names={'return-full-v1':'full_media_checksums.json',
+           'return-full-v2':'full_media_checksums_v2.json'}
+    if version not in names:raise ValueError('Unsupported full release: '+str(version))
+    reference=Path(__file__).resolve().parents[1]/'data'/names[version]
+    if not reference.is_file():raise ValueError('Matching full-release media reference missing; update code')
+    return reference
+
+
+def dataset_version(root):
+    release=Path(root)/'release_manifest.json'
+    return json.loads(release.read_text())['version'] if release.exists() else 'preview-v1'
+
+
+def dataset_snapshot(root, task_ids, final_ids):
+    root=Path(root)
+    tasks={r['task_id']:r for r in read(root/'data/tasks/tasks.jsonl')}
+    answers={r['request_id']:r for r in read(root/'data/tasks/answers.jsonl')}
+    return {'dataset_version':dataset_version(root),
+            'dataset_task_contracts':[tasks[k] for k in sorted(task_ids)],
+            'dataset_answers':[answers[k] for k in sorted(final_ids)]}
+
+
+def validate_dataset_contract(root, contract):
+    """Prevent old outputs from being silently intersected with repaired IDs/golds."""
+    root=Path(root);version=dataset_version(root)
+    if version!='return-full-v2' and contract.get('dataset_version')!='return-full-v2':
+        return  # Preserve established v1/preview cached examples.
+    if contract.get('dataset_version')!=version:
+        raise ValueError('Run/data release mismatch; use matching data and a separate output directory')
+    tasks={r['task_id']:r for r in read(root/'data/tasks/tasks.jsonl')}
+    rows={r['request_id']:r for r in read(root/'data/tasks/inputs.jsonl')}
+    active=[tasks[k] for k in contract['task_ids']]
+    selected,_,final=select_inputs(active,rows,contract['interfaces'])
+    snapshot=dataset_snapshot(root,contract['task_ids'],final)
+    if any(contract.get(k)!=v for k,v in snapshot.items()):
+        raise ValueError('Run/data scoring contract mismatch; task views or answers changed')
+    if contract.get('inputs')!=[rows[k] for k in sorted(selected)]:
+        raise ValueError('Run/data input contract mismatch')
+
+
 def release_hashes(root):
     # Shipped with the code: dataset installation must not replace this reference.
-    reference=Path(__file__).resolve().parents[1]/'data/full_media_checksums.json'
     if (root/'release_manifest.json').exists():
-        if not reference.is_file(): raise ValueError('Full-release SHA256 reference missing; update the code checkout')
-        return json.loads(reference.read_text())['files']
+        version=dataset_version(root)
+        checks=json.loads(release_reference(version).read_text())
+        if checks['version']!=version:raise ValueError('Code/data media reference version mismatch')
+        return checks['files']
     legacy=root/'data/media_checksums.json'
     if not legacy.is_file(): raise ValueError('Preview SHA256 reference missing')
     return json.loads(legacy.read_text())

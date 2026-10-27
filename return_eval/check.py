@@ -1,4 +1,4 @@
-"""CPU contract validation for preview-v1 and return-full-v1."""
+"""CPU contract validation for preview-v1 and full data releases."""
 import argparse
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ def validate(root, selected_manifest=None, media_required=False):
     media=json.loads((root/'data/media_manifest.json').read_text())
     full=(root/'release_manifest.json').exists()
     release=json.loads((root/'release_manifest.json').read_text()) if full else json.loads((root/'data/preview_manifest.json').read_text())
-    assert release['version'] in ('preview-v1','return-full-v1')
+    assert release['version'] in ('preview-v1','return-full-v1','return-full-v2')
     ids={t['task_id'] for t in tasks}
     assert len(tasks)==len(ids)==release['base_tasks']
     manifest=json.loads((root/('data/full_manifest.json' if full else 'data/preview_manifest.json')).read_text())

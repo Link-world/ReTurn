@@ -5,7 +5,7 @@ from pathlib import Path, PurePosixPath
 import shutil
 import stat
 import zipfile
-from .common import read, write, sha256_file
+from .common import read, write, sha256_file, release_reference
 
 
 def destination(root, name):
@@ -64,10 +64,9 @@ def extract_media(archive, root, sizes=None, hashes=None):
 
 def install_dataset(dataset, root, shard_names=None):
     release=json.loads((dataset/'release_manifest.json').read_text())
-    assert release['version']=='return-full-v1'
-    reference=Path(__file__).resolve().parents[1]/'data/full_media_checksums.json'
-    if not reference.is_file():raise ValueError('Full-release SHA256 reference missing; update code')
+    reference=release_reference(release['version'])
     checks=json.loads(reference.read_text())
+    if checks['version']!=release['version']:raise ValueError('Code/data media reference version mismatch')
     if (root/'release_manifest.json').exists():
         installed=json.loads((root/'release_manifest.json').read_text())
         installed.pop('frozen_source', None)

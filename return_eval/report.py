@@ -2,12 +2,12 @@
 import argparse,json,csv
 from pathlib import Path
 from collections import defaultdict,Counter
-from .common import read,write
+from .common import read,write,validate_dataset_contract
 from .formal import chstats
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);ap.add_argument('--root',type=Path,default=Path('.'));a=ap.parse_args();out=a.run/'report';out.mkdir(exist_ok=True)
-    cfg=json.loads((a.run/'run_contract.json').read_text());tasks={r['task_id']:r for r in read(a.root/'data/tasks/tasks.jsonl')};scores={r['request_id']:r for r in read(a.run/'scoring/scored_records.jsonl')};items=[];excluded=[]
+    cfg=json.loads((a.run/'run_contract.json').read_text());validate_dataset_contract(a.root,cfg);tasks={r['task_id']:r for r in read(a.root/'data/tasks/tasks.jsonl')};scores={r['request_id']:r for r in read(a.run/'scoring/scored_records.jsonl')};items=[];excluded=[]
     for k in cfg['task_ids']:
         t=tasks[k]
         for i in cfg['interfaces']:

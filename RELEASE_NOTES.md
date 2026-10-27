@@ -1,3 +1,11 @@
+# return-full-v2
+
+- Corrects task inputs, answer references and history dependencies affecting 257 tasks, while preserving all 7,000 task IDs, 3,500 pairs and the 1,500 / 500 / 5,000 split.
+- Preserves the 80-task preview and eight-task quickstart.
+- Updates installation and validation for the complete v2 media package.
+- The paper and leaderboard continue to report full-v1 results. Use separate data and output directories for different releases.
+- Five Reconfirm controls use overlapping clips from the same source video.
+
 # return-full-v1
 
 - Adds the frozen 7,000-task release and Dev-train / Dev-val / Test manifests.

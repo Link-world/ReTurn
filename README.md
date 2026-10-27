@@ -1,5 +1,7 @@
 # ReTurn
 
+**Data update (v2):** Corrected task data and media references. Paper and leaderboard results use v1. See [RELEASE_NOTES.md](RELEASE_NOTES.md).
+
 **When History Helps and Hurts: Selective History Use across Multimodal Turns**
 
 [🌐 Project Page](https://link-world.github.io/ReTurn/) · [📄 Paper](https://arxiv.org/abs/2610.11948) · [💻 Code & Evaluation](USAGE.md) · [🤗 Dataset](https://huggingface.co/datasets/Link-world/ReTurn) · [🏆 Leaderboard](#leaderboard)
