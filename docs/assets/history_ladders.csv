@@ -1,13 +1,13 @@
 role,interface,condition,accuracy_pct,n_models,aggregation
-task,openqa,Single-turn,93.50226417354914,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-task,openqa,Reconfirm,77.64624857652383,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-task,openqa,Reground,64.9824801358158,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-task,mcq,Single-turn,97.99196187001579,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-task,mcq,Reconfirm,92.33820565416008,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-task,mcq,Reground,42.91596884741842,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-evidence,openqa,Single-turn,92.76421016215906,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-evidence,openqa,Retrieve,83.95357807395986,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-evidence,openqa,Rebind,50.720970995996204,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-evidence,mcq,Single-turn,98.29005526463378,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-evidence,mcq,Retrieve,92.3848422375463,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
-evidence,mcq,Rebind,54.56397426576598,13,Equal-weight model mean; pooled horizons; complete valid operation pairs
+task,openqa,Single-turn,93.5838274148034,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+task,openqa,Reconfirm,78.92865939248641,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+task,openqa,Reground,65.83502473506852,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+task,mcq,Single-turn,97.91265989631917,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+task,mcq,Reconfirm,92.51993680440965,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+task,mcq,Reground,45.41718317813328,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+evidence,openqa,Single-turn,92.8018566241019,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+evidence,openqa,Retrieve,83.42229866220598,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+evidence,openqa,Rebind,48.783758781996475,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+evidence,mcq,Single-turn,98.34362274573137,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+evidence,mcq,Retrieve,92.50021064915013,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"
+evidence,mcq,Rebind,53.0151189610684,14,"ReTurn v1, equal-weight model mean across pooled horizons and supported modalities"

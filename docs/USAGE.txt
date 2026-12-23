@@ -1,6 +1,6 @@
 # ReTurn usage
 
-**Data update (v2):** Corrected task data and media references. Paper and leaderboard results use v1. See [release notes](https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md).
+**ReTurn v2** (`return-full-v2`) is the public dataset and the default [leaderboard](https://link-world.github.io/ReTurn/#leaderboard) view. See [ICLR 2027, Appendix C.2.1, Tables 12–13](https://arxiv.org/abs/2610.11948v3) for the comparison and full results, or select **ReTurn v1** for Table 2. [Release notes](https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md).
 
 Run ReTurn with frozen tasks, **native model histories**, matched single-turn controls and paired scoring. The full release contains 7,000 tasks; formal evaluation uses the 5,000-task Test split. The default eight-task quickstart is intended for setup checks.
 
@@ -136,6 +136,6 @@ The optional `scripts/prepare_media.py` can reconstruct missing LLaVA files from
 
 See [DATA_CARD.md](DATA_CARD.md) for sampling, splits, exposure and pairing. OpenQA and MCQ are reported separately. Each group uses matched, valid Single/Multi responses; missing inference or unresolved review excludes the view with a reason. Accuracy is the unweighted mean across valid logical task views, expressed as a percent. `delta_conv_pp = single_accuracy - multi_accuracy`; harm is Single-correct/Multi-wrong, rescue is the reverse. Pair four-cell summaries require both reference and conflict operations to have valid Single and Multi scores. Empty groups are absent, not zero accuracy.
 
-The preview is small and source-correlated; interfaces, shared controls, short/long descendants and pairs are not independent samples. Do not infer full-benchmark performance or a pure causal effect of history length from these results.
+Preview results cover the 80-task Development subset and are separate from the full 5,000-task Test leaderboard.
 
 Code: MIT. Original ReTurn task annotations: CC BY 4.0. Source media retain their original rights and attribution; these licenses do not grant rights to third-party media or model outputs. See `LICENSE`, `LICENSE-DATA`, and [THIRD_PARTY_MEDIA.md](THIRD_PARTY_MEDIA.md).

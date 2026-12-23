@@ -1,29 +1,42 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReTurn · Selective History Use</title><link rel="stylesheet" href="github-markdown.css"></head>
-<body><div class="preview-note"><span>ReTurn project page</span><a href="README.md" download>Project overview</a></div><main class="readme-frame"><div class="file-heading"><span class="file-symbol" aria-hidden="true">▤</span> README.md</div><article class="markdown-body"><section><h2>Data repair update</h2><p>Data update (v2): corrected task data and media references. Paper and leaderboard results use v1. See the <a href="https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md">data release notes</a> and <a href="https://github.com/Link-world/ReTurn/blob/main/USAGE.md">current installation guide</a>.</p></section><h1 id="return" class="benchmark-title">ReTurn</h1>
-<p class="paper-title">When History Helps and Hurts: Selective History Use across Multimodal Turns</p>
-<p><a href="https://arxiv.org/abs/2610.11948">Paper</a> · <a href="#leaderboard">Leaderboard</a> · Full dataset (coming soon) · <a href="usage.html">Preview and evaluation code</a></p>
+<body><div class="preview-note"><span>ReTurn project page</span><a href="README.md" download>Project overview</a></div><main class="readme-frame"><div class="file-heading"><span class="file-symbol" aria-hidden="true">▤</span> README.md</div><article class="markdown-body">
+<h1 class="benchmark-title" id="return">ReTurn</h1>
+<p><a href="https://arxiv.org/abs/2610.11948v3"><img alt="ICLR 2027" src="https://img.shields.io/badge/ICLR-2027-4b44ce" /></a>
+<a href="https://arxiv.org/abs/2610.11948"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2610.11948-b31b1b" /></a>
+<a href="https://link-world.github.io/ReTurn/"><img alt="Project Page" src="https://img.shields.io/badge/Project-Page-0e7490" /></a>
+<a href="https://huggingface.co/datasets/Link-world/ReTurn"><img alt="Dataset" src="https://img.shields.io/badge/Dataset-Hugging%20Face-f59e0b" /></a>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-16a34a" /></a></p>
+<p><strong>ICLR 2027</strong> · The public dataset and leaderboard default to <strong>ReTurn v2</strong> (<code>return-full-v2</code>). <a href="https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md">Release notes</a> · <a href="https://arxiv.org/abs/2610.11948v3">arXiv v3</a></p>
+<p class="paper-title"><strong>When History Helps and Hurts: Selective History Use across Multimodal Turns</strong></p>
+<p><a href="https://link-world.github.io/ReTurn/">🌐 Project Page</a> · <a href="https://arxiv.org/abs/2610.11948">📄 Paper</a> · <a href="USAGE.txt">💻 Code &amp; Evaluation</a> · <a href="https://huggingface.co/datasets/Link-world/ReTurn">🤗 Dataset</a> · <a href="#leaderboard">🏆 Leaderboard</a></p>
 <p>ReTurn evaluates <strong>selective history use</strong>: conversational history can supply the question or the evidence needed by a request, while also introducing outdated answers or competing observations.</p>
-<p><strong>7,000 base tasks</strong> · Visual and audio evidence · 13 evaluated models</p>
-<p class="section-nav"><a href="#four-controlled-conditions">Task design</a> · <a href="#leaderboard">Leaderboard</a> · <a href="#two-paths-to-conversational-degradation">Findings</a> · <a href="#resources-and-release">Run the preview</a> · <a href="#license-and-copyright">License</a> · <a href="#citation">Citation</a></p>
+<p><strong>7,000 base tasks</strong> · Visual and audio evidence · 14 evaluated models</p>
+<p class="section-nav"><a href="#four-controlled-conditions">Task design</a> · <a href="#leaderboard">Leaderboard</a> · <a href="#two-paths-to-conversational-degradation">Findings</a> · <a href="#resources-and-release">Run ReTurn</a> · <a href="#license-and-copyright">License</a> · <a href="#citation">Citation</a></p>
+<h2 id="news">News</h2>
+<ul>
+<li><strong>[2026-12]</strong> ReTurn is accepted at <strong>ICLR 2027</strong>! Updated the paper (<a href="https://arxiv.org/abs/2610.11948v3">arXiv v3</a>), 14-model leaderboard (<strong>ReTurn v2</strong> default with <strong>ReTurn v1</strong> toggle), and <a href="https://link-world.github.io/ReTurn/">project page</a>.</li>
+<li><strong>[2026-10]</strong> Released the full 7,000-task <strong>ReTurn v2</strong> dataset and evaluation suite on <a href="https://huggingface.co/datasets/Link-world/ReTurn">Hugging Face</a>.</li>
+<li><strong>[2026-10]</strong> Released the initial <a href="https://arxiv.org/abs/2610.11948">paper</a>, <a href="https://link-world.github.io/ReTurn/">project page</a>, and 80-task preview.</li>
+</ul>
 <h2 id="four-controlled-conditions">Four controlled conditions</h2>
-<p><img src="assets/four_conditions.png" alt="Four controlled conditions: Reconfirm and Reground reuse a historical question with current media; Retrieve and Rebind answer a current question using historical media."></p>
+<p><img alt="Four controlled conditions: Reconfirm and Reground reuse a historical question with current media; Retrieve and Rebind answer a current question using historical media." src="assets/four_conditions.png" /></p>
 <p>Within each pair, the target question, media, and correct answer stay fixed; agreement or competition changes. A matched Single-turn input directly supplies the same target question and media.</p>
 <p><strong>Dataset:</strong> 7,000 tasks in 3,500 matched pairs, balanced by evidence modality and conversation horizon. Each task has OpenQA and four-option MCQ views.<br>
 <strong>Splits:</strong> Dev 2,000 (Dev-Train 1,500; Dev-Val 500) · Test 5,000.</p>
 <h3 id="construction-and-evaluation-pipeline">Construction and evaluation pipeline</h3>
-
-<p><img src="assets/construction.png" alt="Benchmark construction and paired evaluation"></p>
-<p>Retrieve supplies a weaker competitor; it reduces competition without guaranteeing its absence. Each evaluated model generates its own historical replies.</p>
-
-
+<p><img alt="Benchmark construction and paired evaluation" src="assets/construction.png" /></p>
+<p>Retrieve pairs the historical target with a weaker current competitor. Each evaluated model generates its own historical replies.</p>
 <h2 id="leaderboard">Leaderboard</h2>
-<p><strong>93.7% → 72.3%:</strong> median model-level OpenQA accuracy from Single-turn to Multi-turn, pooling Short and Long within each model.</p>
-<p>Test OpenQA results, with Long on the left and Short on the right. Blue shows Single-turn; coral shows Multi-turn. Gaps show Acc<sub>single</sub> − Acc<sub>multi</sub> (pp), consistent with Δ<sub>conv</sub>. Models are grouped by supported evidence.</p>
-<p><a href="assets/leaderboard.svg"><img src="assets/leaderboard.png" alt="ReTurn OpenQA leaderboard: paired Single-turn and Multi-turn accuracy in Long and Short conversations, grouped by model family"></a></p>
-<p><a href="assets/leaderboard.csv">Download scores</a> · <a href="assets/leaderboard.svg">Full-resolution figure</a></p>
+<p><strong>ReTurn v2 · 94.12% → 70.82%</strong> median OpenQA accuracy from Single-turn to Multi-turn across 14 models, pooling Short and Long within each model.</p>
+<blockquote>
+<p><a href="https://arxiv.org/abs/2610.11948v3">Appendix C.2.1, Tables 12–13</a> compare the releases and give the full ReTurn v2 results. ICLR 2027 Table 2 reports <strong>ReTurn v1</strong> (93.8% → 70.2%). Expand the tables below to view those scores.</p>
+</blockquote>
+<p>The chart shows Long conversations on the left and Short on the right. Blue shows Single-turn accuracy and coral shows Multi-turn accuracy. Gaps are measured in percentage points (pp).</p>
+<p><a href="assets/leaderboard.svg"><img alt="ReTurn OpenQA leaderboard: paired Single-turn and Multi-turn accuracy in Long and Short conversations, grouped by model family" src="assets/leaderboard.png" /></a></p>
+<p><a href="https://link-world.github.io/ReTurn/#leaderboard">Switch release or interface on the project page</a> · <a href="assets/leaderboard.csv">Download all scores</a> · <a href="assets/leaderboard.svg">Full-resolution figure</a></p>
 <h3 id="openqa-results">OpenQA results</h3>
-<p><strong>OpenQA Multi-turn accuracy (%).</strong> Higher accuracy is better; Δ<sub>conv</sub> reports conversational degradation in pp.</p>
+<p><strong>ReTurn v2 · OpenQA</strong> Multi-turn accuracy (%) and conversational degradation (pp).</p>
 <table>
 <thead>
 <tr>
@@ -35,7 +48,266 @@
 <th align="right">Δ<sub>conv</sub> ↓</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
+<td align="left">Qwen3.8-Omni-Flash</td>
+<td align="left">OMNI</td>
+<td align="right"><strong>83.5</strong></td>
+<td align="right">11.8</td>
+<td align="right">91.5</td>
+<td align="right">3.5</td>
+</tr>
+<tr>
+<td align="left">Doubao-Seed-2.0-Lite</td>
+<td align="left">OMNI</td>
+<td align="right">63.4</td>
+<td align="right">33.2</td>
+<td align="right">90.4</td>
+<td align="right">6.2</td>
+</tr>
+<tr>
+<td align="left">Qwen3-Omni</td>
+<td align="left">OMNI</td>
+<td align="right">63.2</td>
+<td align="right">31.6</td>
+<td align="right">92.0</td>
+<td align="right">2.8</td>
+</tr>
+<tr>
+<td align="left">Gemini-3.5-Flash-Lite</td>
+<td align="left">OMNI</td>
+<td align="right">57.2</td>
+<td align="right">37.5</td>
+<td align="right">79.8</td>
+<td align="right">13.9</td>
+</tr>
+<tr>
+<td align="left">MiMo-V2.5</td>
+<td align="left">OMNI</td>
+<td align="right">47.6</td>
+<td align="right">44.8</td>
+<td align="right">80.7</td>
+<td align="right">11.2</td>
+</tr>
+<tr>
+<td align="left">MiniCPM-o 4.5</td>
+<td align="left">OMNI</td>
+<td align="right">42.7</td>
+<td align="right">50.4</td>
+<td align="right">79.1</td>
+<td align="right">14.2</td>
+</tr>
+<tr>
+<td align="left">Nemotron-3-Nano-Omni</td>
+<td align="left">OMNI</td>
+<td align="right">40.6</td>
+<td align="right">51.0</td>
+<td align="right">86.2</td>
+<td align="right">5.2</td>
+</tr>
+<tr>
+<td align="left">Qwen3.7-Plus</td>
+<td align="left">LVLM</td>
+<td align="right"><strong>81.8</strong></td>
+<td align="right">12.4</td>
+<td align="right">92.8</td>
+<td align="right">1.1</td>
+</tr>
+<tr>
+<td align="left">MiniCPM-V 4.5</td>
+<td align="left">LVLM</td>
+<td align="right">64.6</td>
+<td align="right">25.7</td>
+<td align="right">82.2</td>
+<td align="right">7.8</td>
+</tr>
+<tr>
+<td align="left">Qwen3-VL</td>
+<td align="left">LVLM</td>
+<td align="right">57.6</td>
+<td align="right">34.4</td>
+<td align="right">88.7</td>
+<td align="right">3.1</td>
+</tr>
+<tr>
+<td align="left">InternVL3.5</td>
+<td align="left">LVLM</td>
+<td align="right">32.3</td>
+<td align="right">53.8</td>
+<td align="right">57.1</td>
+<td align="right">28.7</td>
+</tr>
+<tr>
+<td align="left">StepAudio 3</td>
+<td align="left">LALM</td>
+<td align="right"><strong>85.4</strong></td>
+<td align="right">13.8</td>
+<td align="right">80.3</td>
+<td align="right">18.8</td>
+</tr>
+<tr>
+<td align="left">Audio Flamingo 3</td>
+<td align="left">LALM</td>
+<td align="right">54.2</td>
+<td align="right">41.7</td>
+<td align="right">72.8</td>
+<td align="right">23.0</td>
+</tr>
+<tr>
+<td align="left">MiMo-Audio</td>
+<td align="left">LALM</td>
+<td align="right">37.7</td>
+<td align="right">57.8</td>
+<td align="right">63.3</td>
+<td align="right">31.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reading the tables.</strong> Δ<sub>conv</sub> = Acc<sub>single</sub> − Acc<sub>multi</sub>. For each release, both interfaces use descending Long OpenQA accuracy within each family. Bold marks the best Long score per family and interface. OMNI uses visual and audio evidence, LVLM visual evidence, and LALM audio evidence.</p>
+<h3 id="mcq-results">MCQ results</h3>
+<p><strong>ReTurn v2 · Four-option MCQ</strong> Multi-turn accuracy (%) and conversational degradation (pp).</p>
+<table>
+<thead>
+<tr>
+<th align="left">Model</th>
+<th align="left">Family</th>
+<th align="right">Long ↑</th>
+<th align="right">Δ<sub>conv</sub> ↓</th>
+<th align="right">Short ↑</th>
+<th align="right">Δ<sub>conv</sub> ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Qwen3.8-Omni-Flash</td>
+<td align="left">OMNI</td>
+<td align="right"><strong>90.5</strong></td>
+<td align="right">8.4</td>
+<td align="right">93.6</td>
+<td align="right">5.3</td>
+</tr>
+<tr>
+<td align="left">Doubao-Seed-2.0-Lite</td>
+<td align="left">OMNI</td>
+<td align="right">65.8</td>
+<td align="right">33.7</td>
+<td align="right">88.6</td>
+<td align="right">10.9</td>
+</tr>
+<tr>
+<td align="left">Qwen3-Omni</td>
+<td align="left">OMNI</td>
+<td align="right">65.0</td>
+<td align="right">34.2</td>
+<td align="right">89.4</td>
+<td align="right">9.6</td>
+</tr>
+<tr>
+<td align="left">Gemini-3.5-Flash-Lite</td>
+<td align="left">OMNI</td>
+<td align="right">65.8</td>
+<td align="right">32.1</td>
+<td align="right">84.5</td>
+<td align="right">13.7</td>
+</tr>
+<tr>
+<td align="left">MiMo-V2.5</td>
+<td align="left">OMNI</td>
+<td align="right">53.3</td>
+<td align="right">44.0</td>
+<td align="right">75.8</td>
+<td align="right">21.8</td>
+</tr>
+<tr>
+<td align="left">MiniCPM-o 4.5</td>
+<td align="left">OMNI</td>
+<td align="right">47.8</td>
+<td align="right">50.0</td>
+<td align="right">68.4</td>
+<td align="right">29.4</td>
+</tr>
+<tr>
+<td align="left">Nemotron-3-Nano-Omni</td>
+<td align="left">OMNI</td>
+<td align="right">58.5</td>
+<td align="right">39.2</td>
+<td align="right">78.6</td>
+<td align="right">19.0</td>
+</tr>
+<tr>
+<td align="left">Qwen3.7-Plus</td>
+<td align="left">LVLM</td>
+<td align="right"><strong>84.0</strong></td>
+<td align="right">14.1</td>
+<td align="right">93.6</td>
+<td align="right">4.6</td>
+</tr>
+<tr>
+<td align="left">MiniCPM-V 4.5</td>
+<td align="left">LVLM</td>
+<td align="right">65.0</td>
+<td align="right">32.6</td>
+<td align="right">76.8</td>
+<td align="right">21.1</td>
+</tr>
+<tr>
+<td align="left">Qwen3-VL</td>
+<td align="left">LVLM</td>
+<td align="right">59.4</td>
+<td align="right">38.4</td>
+<td align="right">79.8</td>
+<td align="right">18.2</td>
+</tr>
+<tr>
+<td align="left">InternVL3.5</td>
+<td align="left">LVLM</td>
+<td align="right">57.7</td>
+<td align="right">37.8</td>
+<td align="right">70.6</td>
+<td align="right">24.8</td>
+</tr>
+<tr>
+<td align="left">StepAudio 3</td>
+<td align="left">LALM</td>
+<td align="right"><strong>81.4</strong></td>
+<td align="right">18.6</td>
+<td align="right">84.9</td>
+<td align="right">15.1</td>
+</tr>
+<tr>
+<td align="left">Audio Flamingo 3</td>
+<td align="left">LALM</td>
+<td align="right">55.3</td>
+<td align="right">44.6</td>
+<td align="right">65.8</td>
+<td align="right">34.0</td>
+</tr>
+<tr>
+<td align="left">MiMo-Audio</td>
+<td align="left">LALM</td>
+<td align="right">34.8</td>
+<td align="right">63.4</td>
+<td align="right">49.7</td>
+<td align="right">48.1</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>ReTurn v1 (ICLR 2027 Table 2) · OpenQA and MCQ results</summary>
+<p><strong>ReTurn v1 · OpenQA</strong></p>
+<table>
+<thead>
+<tr>
+<th align="left">Model</th>
+<th align="left">Family</th>
+<th align="right">Long ↑</th>
+<th align="right">Δ<sub>conv</sub> ↓</th>
+<th align="right">Short ↑</th>
+<th align="right">Δ<sub>conv</sub> ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
 <td align="left">Qwen3.8-Omni-Flash</td>
 <td align="left">OMNI</td>
 <td align="right"><strong>83.2</strong></td>
@@ -58,6 +330,14 @@
 <td align="right">31.7</td>
 <td align="right">91.6</td>
 <td align="right">3.0</td>
+</tr>
+<tr>
+<td align="left">Gemini-3.5-Flash-Lite</td>
+<td align="left">OMNI</td>
+<td align="right">56.6</td>
+<td align="right">37.8</td>
+<td align="right">79.7</td>
+<td align="right">13.8</td>
 </tr>
 <tr>
 <td align="left">MiMo-V2.5</td>
@@ -139,10 +419,9 @@
 <td align="right">62.7</td>
 <td align="right">32.2</td>
 </tr>
-</tbody></table>
-<p><strong>Reading the table:</strong> Δ<sub>conv</sub> = Acc<sub>single</sub> − Acc<sub>multi</sub>. Both interfaces use the same model order, sorted by Long OpenQA accuracy within each family; bold scores mark each family&#39;s best Long result for that interface. OMNI uses visual and audio evidence, LVLM visual evidence, and LALM audio evidence, so comparisons use the corresponding groups.</p>
-<h3 id="mcq-results">MCQ results</h3>
-<p>Four-option MCQ Multi-turn accuracy (%), with conversational degradation Δ<sub>conv</sub> in pp. The model order and grouping match OpenQA.</p>
+</tbody>
+</table>
+<p><strong>ReTurn v1 · MCQ</strong></p>
 <table>
 <thead>
 <tr>
@@ -154,7 +433,8 @@
 <th align="right">Δ<sub>conv</sub> ↓</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td align="left">Qwen3.8-Omni-Flash</td>
 <td align="left">OMNI</td>
 <td align="right"><strong>90.2</strong></td>
@@ -177,6 +457,14 @@
 <td align="right">34.3</td>
 <td align="right">89.7</td>
 <td align="right">9.4</td>
+</tr>
+<tr>
+<td align="left">Gemini-3.5-Flash-Lite</td>
+<td align="left">OMNI</td>
+<td align="right">65.5</td>
+<td align="right">32.4</td>
+<td align="right">84.4</td>
+<td align="right">13.7</td>
 </tr>
 <tr>
 <td align="left">MiMo-V2.5</td>
@@ -258,35 +546,46 @@
 <td align="right">49.6</td>
 <td align="right">48.2</td>
 </tr>
-</tbody></table>
+</tbody>
+</table>
+</details>
 <p>Short / Long contain 2 / 5 media-bearing user turns, including the final turn. Results use valid Single-turn/Multi-turn response pairs; detailed denominators and configurations are documented in the paper.</p>
 <h2 id="two-paths-to-conversational-degradation">Two paths to conversational degradation</h2>
-<p>In the 13-model averages below, accuracy declines from direct Single-turn input to the reference condition, and further under conflict. The two paths distinguish inheriting a question from selecting historical evidence.</p>
+<p>In the 14-model averages below (ReTurn v1, paper Figure 3a), accuracy declines from direct Single-turn input to the reference condition, and further under conflict. The two paths distinguish inheriting a question from selecting historical evidence.</p>
 <p align="center"><a href="assets/history_ladders.svg"><img src="assets/history_ladders.png" width="700" alt="Two parallel history-use ladders: three overlaid accuracy bars per row, with task side above evidence side and separate OpenQA and MCQ rows."></a></p>
 
-<p>Bars share a zero baseline and <strong>overlay accuracies rather than add them</strong>. Mean accuracy across 13 model configurations on complete valid operation pairs, pooling Short and Long within each model. Single-turn averages the two matched direct counterparts; each model uses its supported evidence modalities.</p>
+<p>The bars share a zero baseline and overlay three accuracies. Within each of the 14 model configurations, we pool Short and Long across supported modalities. Single-turn pools both direct counterparts for each role. We then average the model accuracies with equal weight.</p>
 <p><a href="assets/history_ladders.csv">Download plotted values</a> · <a href="assets/history_ladders.svg">Full-resolution figure</a></p>
 <h2 id="how-history-use-fails">How history use fails</h2>
 <p><strong>Two illustrative failures.</strong> The left case reuses a historical question with current evidence; the right case asks a current question about historical evidence.</p>
 <p align="center"><img src="assets/history_cases.png" width="600" alt="Task preservation and evidence arbitration failure examples"></p>
 
 <h3 id="what-the-diagnostics-reveal">What the diagnostics reveal</h3>
+<p>The paper reports these diagnostic and training results on ReTurn v1.</p>
 <ul>
 <li><strong>Recall and application can diverge.</strong> Qwen3.8-Omni-Flash reaches 99.8% historical-question recall in a separate Reground probe, versus 84.1% accuracy on the conversational task. Restating the question raises task accuracy to 96.4%.</li>
 <li><strong>Competing media can redirect answers.</strong> In a Qwen3-Omni Rebind OpenQA media-swap study, matching the replacement-media answer rises from 0.1% to 36.5%, while target accuracy barely changes (52.6% → 51.7%).</li>
-<li><strong>Adaptation helps, but does not close the gap.</strong> In the Qwen3-Omni study, SFT improves Multi-turn accuracy by 3.42 pp on OpenQA and 2.36 pp on MCQ; Long Rebind remains difficult.</li>
+<li><strong>Supervised adaptation yields partial gains.</strong> Qwen3-Omni gains 3.42 pp in Multi-turn OpenQA and 2.36 pp in Multi-turn MCQ after supervised fine-tuning.</li>
 </ul>
 <h2 id="resources-and-release">Resources and release</h2>
-<p><a href="https://arxiv.org/abs/2610.11948">Paper</a> · <a href="assets/leaderboard.csv">Baseline scores</a> · <strong>Full dataset coming soon · <a href="usage.html">80-task preview and evaluation code</a></strong></p>
-<p>Illustrations are examples from the paper. Data release will respect source-dataset licenses and access restrictions.</p>
-<p>The repository provides <strong>80 Development tasks / 40 complete pairs</strong>, an <strong>8-task quick start</strong>, six inference adapters covering Omni, LVLM and LALM, and cached scoring examples. These preview results are separate from the full-benchmark leaderboard above. <a href="https://huggingface.co/datasets/Link-world/ReTurn">Media download available on Hugging Face</a> (accept upstream terms before downloading); new inference requires the companion media package. Cached scoring can be replayed without media or API credentials.</p>
-<p>See the <a href="usage.html">usage guide</a> for installation, native-history inference and paired scoring. Sampling and split details are in the <a href="DATA_CARD.txt">data card</a>.</p>
+<p>The full release contains <strong>7,000 base tasks / 3,500 matched pairs</strong>, with <strong>Dev-train 1,500 · Dev-val 500 · Test 5,000</strong>. Each task provides OpenQA and MCQ views. Full task records and media are distributed through <a href="https://huggingface.co/datasets/Link-world/ReTurn">Hugging Face</a>, subject to the upstream terms.</p>
+<p>The repository retains the <strong>80-task Development preview</strong>, <strong>8-task quickstart</strong>, six inference adapters and cached scoring examples. Download the full dataset to a local directory, then run:</p>
+<pre><code class="language-bash">python -m return_eval.install_data --dataset /path/to/return-data
+python -m return_eval.check --manifest data/test_manifest.json --media
+</code></pre>
+<p>The default inference command still selects only eight tasks; select <code>data/test_manifest.json</code> explicitly for the full Test split. See the <a href="USAGE.txt">usage guide</a> and <a href="https://github.com/Link-world/ReTurn/blob/main/DATA_FORMAT.md">data format</a>. Cached examples require neither media nor API credentials. Preview scores are separate from the full-benchmark leaderboard above. See the <a href="DATA_CARD.txt">data card</a> for sampling and split details.</p>
 <h2 id="license-and-copyright">License and Copyright</h2>
 <p>The original code is released under the <a href="LICENSE">MIT License</a>. Original ReTurn task annotations are released under <a href="LICENSE-DATA">CC BY 4.0</a>.</p>
-<p>Copyright in third-party videos and audio remains with the respective rights holders. These media are not covered by ReTurn’s code or annotation licenses. FineVideo and LLaVA-Video-178K materials remain subject to their upstream licenses and usage restrictions; see <a href="THIRD_PARTY_MEDIA.txt">Third-party media notices</a> for details and attribution. Inherited third-party content and model outputs are also excluded from ReTurn’s license grants.</p>
-<p>For a copyright concern, please open an issue in the ReTurn code repository with the source URL or clip ID. We will review the request and promptly remove or correct affected materials where warranted. Do not upload disputed media or sensitive personal information to a public issue.</p>
+<p>Copyright in third-party videos and audio remains with the respective rights holders. These media are not covered by ReTurn's code or annotation licenses. Use of FineVideo and LLaVA-Video-178K materials remains subject to their upstream licenses and usage restrictions; see <a href="THIRD_PARTY_MEDIA.txt">Third-party media notices</a> for details and attribution. Inherited third-party content and model outputs are also excluded from ReTurn's license grants.</p>
+<p>If you believe a sample infringes your rights, please open a repository issue with its source URL or clip ID. We will review the request and promptly remove or correct affected materials where warranted. Please do not upload disputed media or sensitive personal information to a public issue.</p>
 <h2 id="citation">Citation</h2>
-
-<p><a href="assets/return.bib">Download BibTeX</a> · <a href="https://arxiv.org/abs/2610.11948">Read the paper</a></p>
-
+<p><a href="assets/return.bib" download>Download BibTeX</a> · <a href="https://arxiv.org/abs/2610.11948v3">Read the paper</a></p>
+<pre><code class="language-bibtex">@inproceedings{sun2027return,
+  title={When History Helps and Hurts: Selective History Use across Multimodal Turns},
+  author={Shuoyang Sun and Kerui Gu and Hao Fang and Shaoli Huang and Bin Chen},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027},
+  url={https://arxiv.org/abs/2610.11948}
+}
+</code></pre>
 </article></main></body></html>

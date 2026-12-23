@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 542.4" width="936" height="542.4" role="img" aria-labelledby="title description">
+<title id="title">ReTurn v1 · MCQ · 14 models</title>
+<desc id="description">Test accuracy by model family. Long is on the left and Short on the right. Blue shows Single-turn and coral shows Multi-turn. Gaps are in percentage points.</desc>
+<g font-family="Liberation Sans, Arial, sans-serif">
+<rect x="0" y="0" width="936" height="542.4" fill="#fff"/>
+<text x="13" y="20" font-size="13" font-weight="700" font-style="normal" fill="#56667b" text-anchor="start">ReTurn v1 · MCQ · 14 models</text>
+<rect x="716" y="11" width="14" height="9" fill="#6193c8"/>
+<text x="740" y="20" font-size="13" font-weight="700" font-style="normal" fill="#21334b" text-anchor="start">Single-turn</text>
+<rect x="833" y="11" width="14" height="9" fill="#e8836b"/>
+<text x="857" y="20" font-size="13" font-weight="700" font-style="normal" fill="#21334b" text-anchor="start">Multi-turn</text>
+<text x="13" y="56" font-size="13.5" font-weight="700" font-style="normal" fill="#56667b" text-anchor="start">Model</text>
+<text x="186.52" y="56" font-size="14" font-weight="700" font-style="normal" fill="#21334b" text-anchor="start">Long</text>
+<text x="224.52" y="56" font-size="14" font-weight="700" font-style="normal" fill="#56667b" text-anchor="start">· 5 native interactive turns</text>
+<text x="527.52" y="56" font-size="11" font-weight="700" font-style="normal" fill="#56667b" text-anchor="end">Gap (pp)</text>
+<rect x="174.52" y="69" width="361" height="1" fill="#ced7e2"/>
+<rect x="182.12" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="182.52" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">0</text>
+<rect x="253.958" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="254.358" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">25</text>
+<rect x="325.796" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="326.196" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">50</text>
+<rect x="397.634" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="398.034" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">75</text>
+<rect x="469.472" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="469.872" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">100</text>
+<text x="469.87199999999996" y="535" font-size="11" font-weight="700" font-style="normal" fill="#56667b" text-anchor="end">Accuracy (%)</text>
+<text x="574.024" y="56" font-size="14" font-weight="700" font-style="normal" fill="#21334b" text-anchor="start">Short</text>
+<text x="612.024" y="56" font-size="14" font-weight="700" font-style="normal" fill="#56667b" text-anchor="start">· 2 native interactive turns</text>
+<text x="915.024" y="56" font-size="11" font-weight="700" font-style="normal" fill="#56667b" text-anchor="end">Gap (pp)</text>
+<rect x="562.024" y="69" width="361" height="1" fill="#ced7e2"/>
+<rect x="569.624" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="570.024" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">0</text>
+<rect x="641.462" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="641.862" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">25</text>
+<rect x="713.3" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="713.7" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">50</text>
+<rect x="785.138" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="785.538" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">75</text>
+<rect x="856.976" y="78" width="0.8" height="420" fill="#e8ecf2"/>
+<text x="857.376" y="516" font-size="12" font-weight="700" font-style="normal" fill="#56667b" text-anchor="middle">100</text>
+<text x="857.376" y="535" font-size="11" font-weight="700" font-style="normal" fill="#56667b" text-anchor="end">Accuracy (%)</text>
+<rect x="13" y="80.8" width="34" height="12" fill="#deeafe"/>
+<text x="30" y="90.8" font-size="12" font-weight="700" font-style="normal" fill="#245cb7" text-anchor="middle">OMNI</text>
+<text x="54" y="90.8" font-size="11" font-weight="700" font-style="normal" fill="#56667b" text-anchor="start">Visual + audio evidence</text>
+<rect x="181.52" y="80.0" width="290" height="13.6" fill="white"/>
+<rect x="569.024" y="80.0" width="290" height="13.6" fill="white"/>
+<g data-model="Qwen3.8-Omni-Flash">
+<text x="13" y="113.8" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">Qwen3.8-Omni-Flash</text>
+<g data-horizon="long"><title>Qwen3.8-Omni-Flash · Long · Single-turn 98.80% · Multi-turn 90.23%</title>
+<rect x="182.52" y="100.46" width="283.89963316" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="110.68" width="259.27274970" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="114.1" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">8.6</text>
+</g>
+<g data-horizon="short"><title>Qwen3.8-Omni-Flash · Short · Single-turn 98.80% · Multi-turn 93.36%</title>
+<rect x="570.024" y="100.46" width="283.90377600" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="110.68" width="268.27182720" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="114.1" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">5.4</text>
+</g>
+</g>
+<g data-model="Doubao-Seed-2.0-Lite">
+<text x="13" y="138.01" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">Doubao-Seed-2.0-Lite</text>
+<g data-horizon="long"><title>Doubao-Seed-2.0-Lite · Long · Single-turn 99.36% · Multi-turn 66.28%</title>
+<rect x="182.52" y="124.67" width="285.51294720" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="134.89" width="190.45690560" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="138.31" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">33.1</text>
+</g>
+<g data-horizon="short"><title>Doubao-Seed-2.0-Lite · Short · Single-turn 99.44% · Multi-turn 89.04%</title>
+<rect x="570.024" y="124.67" width="285.74282880" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="134.89" width="255.85822080" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="138.31" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">10.4</text>
+</g>
+</g>
+<g data-model="Qwen3-Omni">
+<text x="13" y="162.22" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">Qwen3-Omni</text>
+<g data-horizon="long"><title>Qwen3-Omni · Long · Single-turn 99.20% · Multi-turn 64.88%</title>
+<rect x="182.52" y="148.88" width="285.05318400" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="159.1" width="186.43397760" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="162.52" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">34.3</text>
+</g>
+<g data-horizon="short"><title>Qwen3-Omni · Short · Single-turn 99.04% · Multi-turn 89.68%</title>
+<rect x="570.024" y="148.88" width="284.59342080" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="159.1" width="257.69727360" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="162.52" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">9.4</text>
+</g>
+</g>
+<g data-model="Gemini-3.5-Flash-Lite">
+<text x="13" y="186.43" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">Gemini-3.5-Flash-Lite</text>
+<g data-horizon="long"><title>Gemini-3.5-Flash-Lite · Long · Single-turn 97.84% · Multi-turn 65.48%</title>
+<rect x="182.52" y="173.09" width="281.14519680" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="183.31" width="188.15808960" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="186.73" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">32.4</text>
+</g>
+<g data-horizon="short"><title>Gemini-3.5-Flash-Lite · Short · Single-turn 98.08% · Multi-turn 84.36%</title>
+<rect x="570.024" y="173.09" width="281.83484160" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="183.31" width="242.41014720" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="186.73" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">13.7</text>
+</g>
+</g>
+<g data-model="MiMo-V2.5">
+<text x="13" y="210.64" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">MiMo-V2.5</text>
+<g data-horizon="long"><title>MiMo-V2.5 · Long · Single-turn 97.36% · Multi-turn 53.16%</title>
+<rect x="182.52" y="197.3" width="279.76590720" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="207.52" width="152.75632320" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="210.94" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">44.2</text>
+</g>
+<g data-horizon="short"><title>MiMo-V2.5 · Short · Single-turn 97.60% · Multi-turn 75.88%</title>
+<rect x="570.024" y="197.3" width="280.45555200" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="207.52" width="218.04269760" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="210.94" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">21.7</text>
+</g>
+</g>
+<g data-model="MiniCPM-o 4.5">
+<text x="13" y="234.85" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">MiniCPM-o 4.5</text>
+<g data-horizon="long"><title>MiniCPM-o 4.5 · Long · Single-turn 97.60% · Multi-turn 47.76%</title>
+<rect x="182.52" y="221.51" width="280.45555200" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="231.73" width="137.23931520" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="235.15" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">49.8</text>
+</g>
+<g data-horizon="short"><title>MiniCPM-o 4.5 · Short · Single-turn 97.60% · Multi-turn 68.44%</title>
+<rect x="570.024" y="221.51" width="280.45555200" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="231.73" width="196.66370880" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="235.15" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">29.2</text>
+</g>
+</g>
+<g data-model="Nemotron-3-Nano-Omni">
+<text x="13" y="259.06" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">Nemotron-3-Nano-Omni</text>
+<g data-horizon="long"><title>Nemotron-3-Nano-Omni · Long · Single-turn 97.68% · Multi-turn 58.64%</title>
+<rect x="182.52" y="245.72" width="280.68543360" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="255.94" width="168.50321280" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="259.36" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">39.0</text>
+</g>
+<g data-horizon="short"><title>Nemotron-3-Nano-Omni · Short · Single-turn 97.68% · Multi-turn 78.72%</title>
+<rect x="570.024" y="245.72" width="280.68543360" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="255.94" width="226.20349440" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="259.36" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">19.0</text>
+</g>
+</g>
+<rect x="13" y="276.92" width="34" height="12" fill="#daefe7"/>
+<text x="30" y="286.92" font-size="12" font-weight="700" font-style="normal" fill="#14705a" text-anchor="middle">LVLM</text>
+<text x="54" y="286.92" font-size="11" font-weight="700" font-style="normal" fill="#56667b" text-anchor="start">Visual evidence</text>
+<rect x="181.52" y="276.12" width="290" height="13.6" fill="white"/>
+<rect x="569.024" y="276.12" width="290" height="13.6" fill="white"/>
+<g data-model="Qwen3.7-Plus">
+<text x="13" y="309.92" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">Qwen3.7-Plus</text>
+<g data-horizon="long"><title>Qwen3.7-Plus · Long · Single-turn 98.08% · Multi-turn 83.68%</title>
+<rect x="182.52" y="296.58" width="281.83484160" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="306.8" width="240.45615360" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="310.22" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">14.4</text>
+</g>
+<g data-horizon="short"><title>Qwen3.7-Plus · Short · Single-turn 98.24% · Multi-turn 93.52%</title>
+<rect x="570.024" y="296.58" width="282.29460480" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="306.8" width="268.73159040" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="310.22" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">4.7</text>
+</g>
+</g>
+<g data-model="MiniCPM-V 4.5">
+<text x="13" y="334.13" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">MiniCPM-V 4.5</text>
+<g data-horizon="long"><title>MiniCPM-V 4.5 · Long · Single-turn 96.64% · Multi-turn 64.56%</title>
+<rect x="182.52" y="320.79" width="277.69697280" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="331.01" width="185.51445120" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="334.43" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">32.1</text>
+</g>
+<g data-horizon="short"><title>MiniCPM-V 4.5 · Short · Single-turn 97.12% · Multi-turn 76.40%</title>
+<rect x="570.024" y="320.79" width="279.07626240" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="331.01" width="219.53692800" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="334.43" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">20.7</text>
+</g>
+</g>
+<g data-model="Qwen3-VL">
+<text x="13" y="358.34" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">Qwen3-VL</text>
+<g data-horizon="long"><title>Qwen3-VL · Long · Single-turn 97.60% · Multi-turn 59.52%</title>
+<rect x="182.52" y="345.0" width="280.45555200" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="355.22" width="171.03191040" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="358.64" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">38.1</text>
+</g>
+<g data-horizon="short"><title>Qwen3-VL · Short · Single-turn 97.92% · Multi-turn 80.32%</title>
+<rect x="570.024" y="345.0" width="281.37507840" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="355.22" width="230.80112640" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="358.64" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">17.6</text>
+</g>
+</g>
+<g data-model="InternVL3.5">
+<text x="13" y="382.55" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">InternVL3.5</text>
+<g data-horizon="long"><title>InternVL3.5 · Long · Single-turn 95.20% · Multi-turn 58.32%</title>
+<rect x="182.52" y="369.21" width="273.55910400" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="379.43" width="167.58368640" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="382.85" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">36.9</text>
+</g>
+<g data-horizon="short"><title>InternVL3.5 · Short · Single-turn 95.04% · Multi-turn 70.48%</title>
+<rect x="570.024" y="369.21" width="273.09934080" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="379.43" width="202.52568960" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="382.85" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">24.6</text>
+</g>
+</g>
+<rect x="13" y="400.41" width="34" height="12" fill="#fbe9d0"/>
+<text x="30" y="410.41" font-size="12" font-weight="700" font-style="normal" fill="#a96014" text-anchor="middle">LALM</text>
+<text x="54" y="410.41" font-size="11" font-weight="700" font-style="normal" fill="#56667b" text-anchor="start">Audio evidence</text>
+<rect x="181.52" y="399.61" width="290" height="13.6" fill="white"/>
+<rect x="569.024" y="399.61" width="290" height="13.6" fill="white"/>
+<g data-model="StepAudio 3">
+<text x="13" y="433.41" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">StepAudio 3</text>
+<g data-horizon="long"><title>StepAudio 3 · Long · Single-turn 100.00% · Multi-turn 81.44%</title>
+<rect x="182.52" y="420.07" width="287.35200000" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="430.29" width="234.01946880" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="433.71" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">18.6</text>
+</g>
+<g data-horizon="short"><title>StepAudio 3 · Short · Single-turn 100.00% · Multi-turn 84.83%</title>
+<rect x="570.024" y="420.07" width="287.35200000" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="430.29" width="243.76489888" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="433.71" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">15.2</text>
+</g>
+</g>
+<g data-model="Audio Flamingo 3">
+<text x="13" y="457.62" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">Audio Flamingo 3</text>
+<g data-horizon="long"><title>Audio Flamingo 3 · Long · Single-turn 99.84% · Multi-turn 55.28%</title>
+<rect x="182.52" y="444.28" width="286.89223680" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="454.5" width="158.84818560" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="457.92" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">44.6</text>
+</g>
+<g data-horizon="short"><title>Audio Flamingo 3 · Short · Single-turn 99.84% · Multi-turn 65.84%</title>
+<rect x="570.024" y="444.28" width="286.89223680" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="454.5" width="189.19255680" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="457.92" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">34.0</text>
+</g>
+</g>
+<g data-model="MiMo-Audio">
+<text x="13" y="481.83" font-size="12.6" font-weight="400" font-style="italic" fill="#21334b" text-anchor="start">MiMo-Audio</text>
+<g data-horizon="long"><title>MiMo-Audio · Long · Single-turn 98.24% · Multi-turn 34.64%</title>
+<rect x="182.52" y="468.49" width="282.29460480" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="182.52" y="478.71" width="99.53873280" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="527.52" y="482.13" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">63.6</text>
+</g>
+<g data-horizon="short"><title>MiMo-Audio · Short · Single-turn 97.76% · Multi-turn 49.60%</title>
+<rect x="570.024" y="468.49" width="280.91531520" height="8.46" fill="#6193c8" data-score="single"/>
+<rect x="570.024" y="478.71" width="142.52659200" height="8.46" fill="#e8836b" data-score="multi"/>
+<text x="915.024" y="482.13" font-size="14" font-weight="700" font-style="normal" fill="#a84635" text-anchor="end">48.2</text>
+</g>
+</g>
+</g></svg>
