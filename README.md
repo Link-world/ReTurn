@@ -1,26 +1,27 @@
+<div align="center">
+
 # ReTurn
+
+### When History Helps and Hurts: Selective History Use across Multimodal Turns
 
 [![ICLR 2027](https://img.shields.io/badge/ICLR-2027-4b44ce)](https://arxiv.org/abs/2610.11948v3)
 [![arXiv](https://img.shields.io/badge/arXiv-2610.11948-b31b1b)](https://arxiv.org/abs/2610.11948)
 [![Project Page](https://img.shields.io/badge/Project-Page-0e7490)](https://link-world.github.io/ReTurn/)
 [![Dataset](https://img.shields.io/badge/Dataset-Hugging%20Face-f59e0b)](https://huggingface.co/datasets/Link-world/ReTurn)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-14%20Models-e06c53)](#leaderboard)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE)
 
-**ICLR 2027** · The public dataset and leaderboard default to **ReTurn v2** (`return-full-v2`). [Release notes](RELEASE_NOTES.md) · [arXiv v3](https://arxiv.org/abs/2610.11948v3)
+*7,000 base tasks · 3,500 matched pairs · Visual & audio evidence · 14 evaluated models*
 
-**When History Helps and Hurts: Selective History Use across Multimodal Turns**
+</div>
 
-[🌐 Project Page](https://link-world.github.io/ReTurn/) · [📄 Paper](https://arxiv.org/abs/2610.11948) · [💻 Code & Evaluation](USAGE.md) · [🤗 Dataset](https://huggingface.co/datasets/Link-world/ReTurn) · [🏆 Leaderboard](#leaderboard)
-
-ReTurn evaluates **selective history use**: conversational history can supply the question or the evidence needed by a request, while also introducing outdated answers or competing observations.
-
-**7,000 base tasks** · Visual and audio evidence · 14 evaluated models
+ReTurn evaluates **selective history use** across multimodal turns: conversational history can supply the question or evidence needed by a request, while also introducing outdated answers or competing observations.
 
 ## News
 
-- **[2026-12]** ReTurn is accepted at **ICLR 2027**! Updated the paper ([arXiv v3](https://arxiv.org/abs/2610.11948v3)), 14-model leaderboard (**ReTurn v2** default with **ReTurn v1** toggle), and [project page](https://link-world.github.io/ReTurn/).
-- **[2026-10]** Released the full 7,000-task **ReTurn v2** dataset and evaluation suite on [Hugging Face](https://huggingface.co/datasets/Link-world/ReTurn).
-- **[2026-10]** Released the initial [paper](https://arxiv.org/abs/2610.11948), [project page](https://link-world.github.io/ReTurn/), and 80-task preview.
+- **[2026-12]** ReTurn has been accepted at **ICLR 2027**! Updated the paper ([arXiv v3](https://arxiv.org/abs/2610.11948v3)), 14-model [leaderboard](https://link-world.github.io/ReTurn/#leaderboard), and [project page](https://link-world.github.io/ReTurn/).
+- **[2026-10]** Released the full 7,000-task **ReTurn v2** dataset on [Hugging Face](https://huggingface.co/datasets/Link-world/ReTurn) and evaluation suite ([usage guide](USAGE.md), [release notes](RELEASE_NOTES.md)).
+- **[2026-10]** Initial release of the [paper](https://arxiv.org/abs/2610.11948), [project page](https://link-world.github.io/ReTurn/), and 80-task preview.
 
 ## Four controlled conditions
 
