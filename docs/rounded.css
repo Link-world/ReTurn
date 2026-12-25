@@ -24,3 +24,39 @@
 .buttons .button{background:#edf2f6;border-color:#e0e7ed;box-shadow:none}.buttons .button:hover{background:#e2eaf1;border-color:#cdd9e3}.buttons .button[href="#leaderboard"] .resource-icon{color:#b88a22;stroke-width:1.9}
 
 .citation-code{font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#ffffffa8;border:1px solid #dce5ea;border-radius:10px}
+
+.hero .venue-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px 4px 4px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #d5e1ec;
+  font-size: 11.5px;
+  letter-spacing: 0.7px;
+  color: #365066;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hero .venue-badge {
+  background: var(--blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 550px) {
+  .hero .venue-sub {
+    flex: 1 1 135px;
+    min-width: 0;
+    line-height: 1.35;
+    font-size: 10px;
+    text-wrap: balance;
+  }
+}

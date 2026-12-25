@@ -1,6 +1,6 @@
 # ReTurn data
 
-**ReTurn v2** (`return-full-v2`) is the public dataset and the default [leaderboard](https://link-world.github.io/ReTurn/#leaderboard) view. See [ICLR 2027, Appendix C.2.1, Tables 12–13](https://arxiv.org/abs/2610.11948v3) for the comparison and full results, or select **ReTurn v1** for Table 2. [Release notes](RELEASE_NOTES.md).
+**ReTurn v2** is the public dataset and the default [leaderboard](https://link-world.github.io/ReTurn/#leaderboard) view. See [ICLR 2027, Appendix C.2.1, Tables 12–13](https://arxiv.org/abs/2610.11948v3) for the comparison and full results, or select **ReTurn v1** for Table 2. [Release notes](RELEASE_NOTES.md).
 
 The full release contains 7,000 base tasks (Dev-train 1,500; Dev-val 500; Test 5,000), 3,500 operation pairs and two answer interfaces. The v2 corrections preserve task IDs and splits. The default quickstart selects eight Development tasks.
 

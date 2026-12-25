@@ -6,7 +6,7 @@
 [![Dataset](https://img.shields.io/badge/Dataset-Hugging%20Face-f59e0b)](https://huggingface.co/datasets/Link-world/ReTurn)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16a34a)](LICENSE)
 
-**ICLR 2027** · The public dataset and leaderboard default to **ReTurn v2** (`return-full-v2`). [Release notes](https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md) · [arXiv v3](https://arxiv.org/abs/2610.11948v3)
+**ICLR 2027** · The public dataset and leaderboard default to **ReTurn v2**. [Release notes](https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md) · [arXiv v3](https://arxiv.org/abs/2610.11948v3)
 
 **When History Helps and Hurts: Selective History Use across Multimodal Turns**
 

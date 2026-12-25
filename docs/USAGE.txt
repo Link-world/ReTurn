@@ -1,6 +1,6 @@
 # ReTurn usage
 
-**ReTurn v2** (`return-full-v2`) is the public dataset and the default [leaderboard](https://link-world.github.io/ReTurn/#leaderboard) view. See [ICLR 2027, Appendix C.2.1, Tables 12–13](https://arxiv.org/abs/2610.11948v3) for the comparison and full results, or select **ReTurn v1** for Table 2. [Release notes](https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md).
+**ReTurn v2** is the public dataset and the default [leaderboard](https://link-world.github.io/ReTurn/#leaderboard) view. See [ICLR 2027, Appendix C.2.1, Tables 12–13](https://arxiv.org/abs/2610.11948v3) for the comparison and full results, or select **ReTurn v1** for Table 2. [Release notes](https://github.com/Link-world/ReTurn/blob/main/RELEASE_NOTES.md).
 
 Run ReTurn with frozen tasks, **native model histories**, matched single-turn controls and paired scoring. The full release contains 7,000 tasks; formal evaluation uses the 5,000-task Test split. The default eight-task quickstart is intended for setup checks.
 

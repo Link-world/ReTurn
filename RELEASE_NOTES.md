@@ -2,18 +2,18 @@
 
 ## 2026-12 · ICLR 2027 / arXiv v3 alignment
 
-The [14-model leaderboard](https://link-world.github.io/ReTurn/#leaderboard) now opens on **ReTurn v2** (`return-full-v2`). [Appendix C.2.1 of the ICLR 2027 paper](https://arxiv.org/abs/2610.11948v3) compares both releases in Table 12 and reports full ReTurn v2 results in Table 13. Select **ReTurn v1** to view the Table 2 scores.
+The [14-model leaderboard](https://link-world.github.io/ReTurn/#leaderboard) now opens on **ReTurn v2**. [Appendix C.2.1 of the ICLR 2027 paper](https://arxiv.org/abs/2610.11948v3) compares both releases in Table 12 and reports full ReTurn v2 results in Table 13. Select **ReTurn v1** to view the Table 2 scores.
 
 Human validation (98.94% shared media agreement; 93.98%–100% human–automatic response scoring agreement) is documented in Section 3.4 and Appendix D.1 (Tables 14–15).
 
-## return-full-v2
+## ReTurn v2
 
 - Refines task inputs, answer references and history dependencies while preserving all 7,000 task IDs, 3,500 pairs and the 1,500 / 500 / 5,000 split.
 - Preserves the 80-task preview and eight-task quickstart.
 - Updates installation and validation for the complete v2 media package.
 - Use separate data and output directories for different releases.
 
-## return-full-v1
+## ReTurn v1
 
 - Adds the frozen 7,000-task release and Dev-train / Dev-val / Test manifests.
 - Supports independent media shards and per-task media copies, with pre-inference availability, size and SHA256 checks.
